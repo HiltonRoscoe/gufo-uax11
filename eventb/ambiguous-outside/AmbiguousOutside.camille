@@ -1,0 +1,25 @@
+context AmbiguousOutside /* Carriers of the ambiguous-width resolution. The two abstract widths are the closed ResolvedWidth enumeration. The six default values are the closed EastAsianWidthValue enumeration. Phase names are machine state, not a width value and not a context. */
+
+sets
+  ResolvedWidth /* The abstract widths narrow and wide. */
+  WidthValue /* The six default property values. */
+  Phase
+
+constants
+  resolvedNarrow
+  resolvedWide
+  ambiguous
+  fullwidth
+  halfwidth
+  narrowValue
+  wideValue
+  neutral
+  pending
+  resolved
+
+axioms
+  @widths partition(ResolvedWidth,{resolvedNarrow},{resolvedWide}) /* Both abstract widths, and no other. */
+  @values partition(WidthValue,{ambiguous},{fullwidth},{halfwidth},{narrowValue},{wideValue},{neutral}) /* All six default values, and no other. */
+  @phases partition(Phase,{pending},{resolved}) /* Pending before resolution, resolved after it. */
+
+end

@@ -14,11 +14,13 @@ The domain module is the six default property values, the two resolved widths, a
 
 ## Event-B
 
-Revision 46 has no behavioral feature with one after-state. This repository has no Camille text, no Event-B coverage registry, and no Rodin save.
+Read with `skills/eventb-spec-reading/SKILL.md` against `references/tr11-46.html`. Camille text is the source. No Rodin save is committed. `ontology/`, `cq/`, and `ci/upstream.lock` are unchanged. No reasoned module imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`.
 
-The reading is the pinned file `references/tr11-46.html`, not only the Turtle. Section 5 states guidelines and says they may be overridden, so a machine that always applied one mapping would assert a necessity the annex does not. Section 4.3 makes a wide variation request ignorable when the font has no wide form, so the resolved width is not one value. Those sentences stay in the OWL module or in the coverage rationale. They are not a second after-state.
+The closure document for a leaf that names a term is `https://hiltonroscoe.com/ns/gufo/uax11#width`. That document imports the spine, which imports gUFO and markup. The character database, the Unicode Standard, UTS #51, and UAX #41 are citations.
 
-No proofs remain, because there is no machine.
+One transition passes the check. Clause 4.2 resolves an ambiguous value to the abstract width narrow when the character is not used in the legacy encoding it belongs to. The development is `eventb/ambiguous-outside/`: context `AmbiguousOutside`, abstract machine `ResolveAmbiguous`, and concrete machine `ResolveAmbiguous_flag`. The legacy-encoding flag is machine state. It is not the East Asian / non-East Asian pair. `hasResolvedWidth` stays the functional link.
+
+The other sentences are in `eventb/behavior-coverage.ttl`. The six default values, the two abstract widths, the twelve guidelines, and the default assignments are classifications and stay in OWL. Section 5 may be overridden, so a mapping bullet has no single required after-state. Clause 4.3 gives a wide request, a narrow request, or an ignorable request. Clauses 4.3, 6.3, and 6.4 have no class that carries the clause number; the registry lists both module IRIs.
 
 ## Gate
 
@@ -43,6 +45,8 @@ ontology/clauses.ttl             leaf manifest
 ontology/coverage.ttl            one Coverage- entry per leaf
 ontology/extracted-manifest.txt  re-extraction of the pinned edition
 ontology/provisions.tsv          requirement rows. Revision 46 has none
+eventb/ambiguous-outside/        Camille: ambiguous value outside its legacy encoding resolves to narrow
+eventb/behavior-coverage.ttl     Event-B coverage registry. Not loaded by the gate
 cq/                              competency questions the gate executes
 docs/clause-map.md               clause to phase map
 ```

@@ -1,0 +1,37 @@
+machine ResolveAmbiguous /* An ambiguous value used outside the legacy encoding it belongs to resolves to the abstract width narrow. The East Asian and non-East Asian context pair is not this guard. hasResolvedWidth stays the functional link. */
+
+sees AmbiguousOutside
+
+variables
+  phase /* pending, then resolved. */
+  width /* The abstract width. Not a default property value. */
+  value /* The default property value. It does not become the abstract width. */
+  outsideLegacy /* Outside the specific legacy encoding. Not a width context. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_width width∈ResolvedWidth
+  @typing_value value∈WidthValue
+  @typing_outside outsideLegacy∈BOOL
+  @resolved_narrow phase=resolved⇒width=resolvedNarrow /* After this event the abstract width is narrow. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_width width :∈ ResolvedWidth
+  @init_value value :∈ WidthValue
+  @init_outside outsideLegacy :∈ BOOL
+  end
+
+  event resolve
+  where
+  @grd_phase phase=pending
+  @grd_value value=ambiguous
+  @grd_outside outsideLegacy=TRUE
+  then
+  @act_phase phase ≔ resolved
+  @act_width width ≔ resolvedNarrow
+  end
+
+end
