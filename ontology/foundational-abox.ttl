@@ -1,0 +1,29 @@
+@prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax11#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-East Asian Width spine examples"@en ;
+    rdfs:comment """
+        Phase 1 A-box. Publication individuals only. No domain class.
+        The T2 record for UAX #41 is in ontology/references.ttl and is not loaded here.
+    """@en .
+
+uax11:annex11 a markup:NormativePublication ;
+    rdfs:label "UAX #11"@en ;
+    rdfs:comment "Unicode Standard Annex #11, East Asian Width, revision 46, dated 2026-07-31, part of Unicode 18.0.0. The pinned file is references/tr11-46.html. The undated latest URL is not this edition. No corrigendum of this revision is pinned. The annex defines a property. It does not define a formal language, and it says its guidelines may be overridden, so it is not a host specification."@en .
+
+uax11:unicodeStandard1800 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0.0"@en ;
+    rdfs:comment "The version of the Unicode Standard of which this annex is a part. Terms this annex does not define are defined there. No ontology models that version. Not an import."@en .
+
+uax11:unicodeCharacterDatabase a markup:ReferencedPublication ;
+    rdfs:label "Unicode Character Database for Unicode 18.0.0"@en ;
+    rdfs:comment "The database that assigns each code point one East Asian Width designator, and that lists standardized variation sequences. EastAsianWidth.txt is not copied into this ontology. Not an import."@en .
+
+uax11:uts51 a markup:ReferencedPublication ;
+    rdfs:label "UTS #51"@en ;
+    rdfs:comment "The emoji standard named by revision 46, without a date. Emoji presentation and emoji variation sequences stay with that publication. No emoji class is declared here. Not an import."@en .

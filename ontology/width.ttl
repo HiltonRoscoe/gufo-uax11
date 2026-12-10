@@ -1,0 +1,242 @@
+@prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. The same rows are in docs/clause-map.md
+# and in the spine comment.
+# gUFO and markup are imported through the spine. No other ontology is imported.
+# T2 for UAX #41 is in ontology/references.ttl. That file is not loaded here.
+# This module does not import https://hiltonroscoe.com/ns/gufo/citation#,
+# https://hiltonroscoe.com/ns/gufo/uax41#, or https://hiltonroscoe.com/ns/gufo/unicode#.
+# T4 for the Unicode Standard Version 18.0.0, the Unicode Character Database,
+# and UTS #51. No character class, code-point class, or emoji class is declared.
+# A width value is not a bibliographic key. No markup:alignsWith.
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# A width value is not a gufo:Object, not a quality, not a relator, and not an event.
+# The characters that carry a value are not individuals of this ontology.
+
+<https://hiltonroscoe.com/ns/gufo/uax11#width> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax11#> ;
+    dc:title "gUFO-East Asian Width property"@en ;
+    rdfs:comment "Phase 2. The six default values, the two resolved widths, and the recommendations of revision 46."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+
+uax11:CharacterProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character property"@en ;
+    rdfs:comment "The East Asian Width property this annex defines. One property. It is a normative classification of characters, not a formal language and not a publication."@en ;
+    cov:clauseNumber "2-scope" ;
+    owl:disjointWith uax11:EastAsianWidthValue , uax11:ResolvedWidth , uax11:Recommendation , markup:NormativePublication ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax11:eastAsianWidth ) ] .
+
+uax11:normative a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "normative"@en ;
+    rdfs:comment "True when the annex states that the property is normative."@en ;
+    rdfs:domain uax11:CharacterProperty ;
+    rdfs:range xsd:boolean .
+
+uax11:EastAsianWidthValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "East Asian Width value"@en ;
+    rdfs:comment "One of the six default property values: Ambiguous, Fullwidth, Halfwidth, Narrow, Wide, and Neutral. A value is an abstract individual. It is not a character, not a resolved width, and not a publication."@en ;
+    cov:clauseNumber "3-description" ;
+    cov:clauseNumber "4-definitions" ;
+    owl:disjointWith uax11:ResolvedWidth , uax11:WidthContext , uax11:WidthResolution ,
+        uax11:Recommendation , uax11:LegacyMappingOutcome , uax11:DefaultAssignment ,
+        uax11:UnassignedWideRange , uax11:WidthCompatibilityPair , uax11:AdvanceWidth ,
+        uax11:Tailoring , markup:NormativePublication ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax11:ambiguous
+            uax11:fullwidth
+            uax11:halfwidth
+            uax11:narrowValue
+            uax11:wideValue
+            uax11:neutral
+        )
+    ] .
+
+uax11:designator a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "designator"@en ;
+    rdfs:comment "The short designator of a default property value, such as Na or W."@en ;
+    rdfs:domain uax11:EastAsianWidthValue ;
+    rdfs:range xsd:string .
+
+uax11:ResolvedWidth a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "resolved width"@en ;
+    rdfs:comment "One of the two abstract widths, narrow or wide. A resolved width is not a default property value. Wide and Fullwidth are default values that resolve to wide. Neutral is a default value that is treated as narrow. It is not itself the abstract width narrow."@en ;
+    cov:clauseNumber "1-overview" ;
+    cov:clauseNumber "4-definitions" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax11:resolvedNarrow uax11:resolvedWide ) ] .
+
+uax11:WidthContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "width context"@en ;
+    rdfs:comment "East Asian context or a context that is not East Asian. Ambiguous width uses the context. The other five default values do not."@en ;
+    cov:clauseNumber "4-2-ambiguous-characters" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax11:eastAsianContext uax11:nonEastAsianContext ) ] .
+
+uax11:WidthResolution a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "width resolution"@en ;
+    rdfs:comment "One default value, in one context, included in one resolved width. In a broad sense, wide characters include Wide, Fullwidth, and Ambiguous in an East Asian context. Narrow characters include Neutral, Narrow, Halfwidth, and Ambiguous outside an East Asian context."@en ;
+    cov:clauseNumber "4-2-ambiguous-characters" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax11:resolveWideEast
+            uax11:resolveWideNonEast
+            uax11:resolveFullwidthEast
+            uax11:resolveFullwidthNonEast
+            uax11:resolveHalfwidthEast
+            uax11:resolveHalfwidthNonEast
+            uax11:resolveNarrowEast
+            uax11:resolveNarrowNonEast
+            uax11:resolveNeutralEast
+            uax11:resolveNeutralNonEast
+            uax11:resolveAmbiguousEast
+            uax11:resolveAmbiguousNonEast
+        )
+    ] .
+
+uax11:hasDefaultValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has default value"@en ;
+    rdfs:domain uax11:WidthResolution ;
+    rdfs:range uax11:EastAsianWidthValue .
+
+uax11:inContext a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "in context"@en ;
+    rdfs:domain uax11:WidthResolution ;
+    rdfs:range uax11:WidthContext .
+
+uax11:hasResolvedWidth a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has resolved width"@en ;
+    rdfs:domain uax11:WidthResolution ;
+    rdfs:range uax11:ResolvedWidth .
+
+uax11:WidthCompatibilityPair a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "width compatibility pair"@en ;
+    rdfs:comment "A relational reading of the words fullwidth and halfwidth: a pair of a compatibility form and its counterpart. The pair is not a default property value. The characters in a pair are not individuals of this ontology. Fullwidth and Halfwidth remain two of the six unary default values."@en ;
+    cov:clauseNumber "4-1-relation-to-the-terms-x201c-fullwidth-x201d-and-x201c-halfwidth-x201d" .
+
+uax11:Recommendation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "recommendation"@en ;
+    rdfs:comment "One guideline for mapping or for display. The annex says these guidelines may be overridden, so a recommendation is not a constraint that every implementation meets. Twelve guidelines are stated."@en ;
+    cov:clauseNumber "5-recommendations" ;
+    owl:disjointWith markup:NormativePublication ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax11:recEastWideToFullwidth
+            uax11:recEastNarrowNeutralToHalfwidth
+            uax11:recEastHalfwidthToHalfwidth
+            uax11:recEastAmbiguousToFullwidth
+            uax11:recNonEastWideUnmapped
+            uax11:recNonEastNarrowNeutralToRegular
+            uax11:recNonEastHalfwidthUnmapped
+            uax11:recNonEastAmbiguousToRegular
+            uax11:recDisplayWide
+            uax11:recDisplayHalfwidth
+            uax11:recDisplayNarrow
+            uax11:recDisplayAmbiguous
+        )
+    ] .
+
+uax11:LegacyMappingOutcome a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "legacy mapping outcome"@en ;
+    rdfs:comment "Where a mapping recommendation sends a default value: a fullwidth legacy character, a halfwidth legacy character, a regular narrow character, or no mapping."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax11:legacyFullwidth uax11:legacyHalfwidth uax11:legacyRegular uax11:doesNotMap )
+    ] .
+
+uax11:concernsValue a owl:ObjectProperty ;
+    rdfs:label "concerns value"@en ;
+    rdfs:comment "Relates a recommendation to a default value it mentions. Not functional: one guideline can name two values."@en ;
+    rdfs:domain uax11:Recommendation ;
+    rdfs:range uax11:EastAsianWidthValue .
+
+uax11:mappingOutcome a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "mapping outcome"@en ;
+    rdfs:comment "The legacy mapping a mapping recommendation states. Display recommendations do not use this property."@en ;
+    rdfs:domain uax11:Recommendation ;
+    rdfs:range uax11:LegacyMappingOutcome .
+
+uax11:Tailoring a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "legacy-set tailoring"@en ;
+    rdfs:comment "The permission to shrink or enlarge the ambiguous category when the legacy sets in use are not the sets this annex used. The annex does not choose one set."@en ;
+    cov:clauseNumber "6-classifications" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax11:legacySetTailoring ) ] .
+
+uax11:DefaultAssignment a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "default assignment"@en ;
+    rdfs:comment "A default value for private-use characters, for unassigned code points in the ideographic ranges the annex names, or for every other unassigned code point. The assignment is not a character."@en ;
+    cov:clauseNumber "6-1-unassigned-and-private-use-characters" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax11:privateUseDefault uax11:unassignedIdeographDefault uax11:unassignedOtherDefault )
+    ] .
+
+uax11:defaultValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "default value"@en ;
+    rdfs:domain uax11:DefaultAssignment ;
+    rdfs:range uax11:EastAsianWidthValue .
+
+uax11:UnassignedWideRange a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "unassigned wide range"@en ;
+    rdfs:comment "One of the three unassigned ranges the annex classifies as Wide: the CJK Compatibility Ideographs block, the Supplementary Ideographic Plane, and the Tertiary Ideographic Plane."@en ;
+    cov:clauseNumber "6-1-unassigned-and-private-use-characters" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax11:rangeCjkCompatibilityIdeographs
+            uax11:rangeSupplementaryIdeographicPlane
+            uax11:rangeTertiaryIdeographicPlane
+        )
+    ] .
+
+uax11:coversRange a owl:ObjectProperty ;
+    rdfs:label "covers range"@en ;
+    rdfs:comment "Relates the unassigned-ideograph default to a range it covers. Not functional."@en ;
+    rdfs:domain uax11:DefaultAssignment ;
+    rdfs:range uax11:UnassignedWideRange .
+
+uax11:rangeStart a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "range start"@en ;
+    rdfs:domain uax11:UnassignedWideRange ;
+    rdfs:range xsd:string .
+
+uax11:rangeEnd a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "range end"@en ;
+    rdfs:domain uax11:UnassignedWideRange ;
+    rdfs:range xsd:string .
+
+uax11:AdvanceWidth a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "advance width"@en ;
+    rdfs:comment "Display advance of a glyph. The East Asian Width of a combining mark is not this width. A nonspacing mark has no advance width. The per-mark property assignments are the character database, not a class of marks in this ontology."@en ;
+    cov:clauseNumber "6-2-combining-marks" ;
+    owl:disjointWith uax11:EastAsianWidthValue .
+
+[ a owl:AllDifferent ;
+  owl:distinctMembers (
+      uax11:ambiguous uax11:fullwidth uax11:halfwidth
+      uax11:narrowValue uax11:wideValue uax11:neutral
+  )
+] .
+
+[ a owl:AllDifferent ; owl:distinctMembers ( uax11:resolvedNarrow uax11:resolvedWide ) ] .

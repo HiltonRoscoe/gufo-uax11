@@ -1,0 +1,74 @@
+@prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#coverage> a owl:Ontology ;
+    dc:title "gUFO-East Asian Width clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax11:Coverage-1-overview a cov:ClauseCoverage ;
+    cov:clauseNumber "1-overview" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:ResolvedWidth .
+
+uax11:Coverage-2-scope a cov:ClauseCoverage ;
+    cov:clauseNumber "2-scope" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:CharacterProperty .
+
+uax11:Coverage-3-description a cov:ClauseCoverage ;
+    cov:clauseNumber "3-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:EastAsianWidthValue .
+
+uax11:Coverage-4-definitions a cov:ClauseCoverage ;
+    cov:clauseNumber "4-definitions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:EastAsianWidthValue .
+
+uax11:Coverage-4-1-relation a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-relation-to-the-terms-x201c-fullwidth-x201d-and-x201c-halfwidth-x201d" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:WidthCompatibilityPair .
+
+uax11:Coverage-4-2-ambiguous-characters a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-ambiguous-characters" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:WidthResolution .
+
+uax11:Coverage-4-3-variation-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-variation-sequences" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The annex treats a variation selector as enough to request a wide or narrow form, and it also says that request is ignorable when the font has no such form. The resolved width is therefore not one value. The sequence lists belong to the Unicode Character Database and to UTS #51, which this ontology does not import." .
+
+uax11:Coverage-5-recommendations a cov:ClauseCoverage ;
+    cov:clauseNumber "5-recommendations" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:Recommendation .
+
+uax11:Coverage-6-classifications a cov:ClauseCoverage ;
+    cov:clauseNumber "6-classifications" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:Tailoring .
+
+uax11:Coverage-6-1-unassigned a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-unassigned-and-private-use-characters" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:DefaultAssignment .
+
+uax11:Coverage-6-2-combining-marks a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-combining-marks" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax11:AdvanceWidth .
+
+uax11:Coverage-6-3-data-file a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-data-file" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The classification of each code point is the Unicode Character Database file EastAsianWidth.txt for Unicode 18.0.0. This ontology does not copy that table and does not declare a character or code-point class." .
+
+uax11:Coverage-6-4-adding-characters a cov:ClauseCoverage ;
+    cov:clauseNumber "6-4-adding-characters" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The annex says assignments may change as characters are added, and it also says the sets of narrow, fullwidth, and halfwidth characters are fixed for practical purposes. Neither a frozen set nor an open set is forced." .
