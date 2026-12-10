@@ -1,0 +1,326 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+
+# Sentences of UAX #11 revision 46 considered for Rodin.
+# Not part of the reasoned ontology. ontology/width.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports the
+# width module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+# The closure document for a leaf with cov:addressedBy is https://hiltonroscoe.com/ns/gufo/uax11#width.
+# That document imports https://hiltonroscoe.com/ns/gufo/uax11#, which imports gUFO and markup.
+# The character database, the Unicode Standard, UTS #51, and UAX #41 are citations, not imports.
+
+<https://hiltonroscoe.com/ns/gufo/uax11#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "East Asian Width Event-B coverage"@en ;
+    rdfs:comment "Sentences of UAX #11 revision 46 considered for Rodin. The one development is eventb/ambiguous-outside/. The closure document is https://hiltonroscoe.com/ns/gufo/uax11#width."@en .
+
+# --- ambiguous resolution outside a legacy encoding (clause 4.2) -----------
+
+uax11:EventB-ctx-widths a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "context" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rodinComponent "AmbiguousOutside.buc" ;
+    ebcov:rodinElement "ResolvedWidth" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth. Axiom widths copies both abstract widths and no other. The set is the carrier of the resolved width."@en ;
+    rdfs:label "resolved-width carrier"@en .
+
+uax11:EventB-ctx-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "context" ;
+    ebcov:subject uax11:EastAsianWidthValue ;
+    ebcov:rodinComponent "AmbiguousOutside.buc" ;
+    ebcov:rodinElement "WidthValue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#EastAsianWidthValue; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#EastAsianWidthValue. Axiom values copies all six default values and no other. The guard names Ambiguous and leaves the other five in the set."@en ;
+    rdfs:label "default-value carrier"@en .
+
+uax11:EventB-ctx-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AmbiguousOutside.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending resolved. Axiom phases partitions Phase into pending and resolved. The constants are machine state, not a gUFO class and not a second enumeration of a width."@en ;
+    rdfs:label "resolution phase"@en .
+
+uax11:EventB-resolve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rodinComponent "ResolveAmbiguous.bum" ;
+    ebcov:rodinElement "resolve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value=ambiguous" ;
+    ebcov:guard "outsideLegacy=TRUE" ;
+    ebcov:action "phase ≔ resolved" ;
+    ebcov:action "width ≔ resolvedNarrow" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Transition; claim: outside the specific legacy encoding, after narrow. Clause 4.2 resolves an ambiguous value to the abstract width narrow when the character is not used in the legacy encoding it belongs to. The Greek-font example is that same sentence. outsideLegacy is machine state: no class in the closure enumerates those legacy encodings, and the flag is not the East Asian / non-East Asian pair. The default value and the abstract width stay distinct. hasResolvedWidth stays the functional link."@en ;
+    rdfs:label "ambiguous resolution outside a legacy encoding"@en .
+
+uax11:EventB-resolve-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rodinComponent "ResolveAmbiguous_flag.bum" ;
+    ebcov:rodinElement "resolve" ;
+    ebcov:refines "resolve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value=ambiguous" ;
+    ebcov:guard "outsideLegacy=TRUE" ;
+    ebcov:action "phase ≔ resolved" ;
+    ebcov:action "width ≔ resolvedNarrow" ;
+    ebcov:action "resolvedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Transition; claim: outside the specific legacy encoding, after narrow. The concrete event sets the flag as the phase becomes resolved."@en ;
+    rdfs:label "ambiguous-resolution refinement"@en .
+
+uax11:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ResolveAmbiguous_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals resolved exactly when the flag is true. The flag is machine state, not a second width class."@en ;
+    rdfs:label "resolution gluing invariant"@en .
+
+uax11:EventB-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ResolveAmbiguous_flag.bum" ;
+    ebcov:rodinElement "resolvedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a completed resolution. The variable is not a gUFO class."@en ;
+    rdfs:label "resolution flag"@en .
+
+# --- left in OWL -----------------------------------------------------------
+
+uax11:EventB-property a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-scope" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:CharacterProperty ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#CharacterProperty; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#CharacterProperty. East Asian Width is one normative property. The relationship is state-independent."@en ;
+    rdfs:label "the property"@en .
+
+uax11:EventB-normative a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-scope" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:CharacterProperty ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#CharacterProperty; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/uax11#normative. The annex states that the property is normative. The flag is part of the property individual."@en ;
+    rdfs:label "normative property"@en .
+
+uax11:EventB-width-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-description" ;
+    ebcov:clauseNumber "4-definitions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:EastAsianWidthValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#EastAsianWidthValue; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#EastAsianWidthValue. The default property takes Ambiguous, Fullwidth, Halfwidth, Narrow, Wide, or Neutral, and no other. Definitions ED2 through ED7 name those six. The relationship is state-independent."@en ;
+    rdfs:label "six default values"@en .
+
+uax11:EventB-resolved-width a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-overview" ;
+    ebcov:clauseNumber "4-definitions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth. Inherent width takes the abstract values narrow and wide. ED1 restates that pair. Neither individual is a default property value. The relationship is state-independent."@en ;
+    rdfs:label "two abstract widths"@en .
+
+uax11:EventB-contexts a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:WidthContext ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#WidthContext; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#WidthContext. The module distinguishes an East Asian context from a context that is not East Asian. That pair is not the legacy-encoding flag on uax11:EventB-resolve. The relationship is state-independent."@en ;
+    rdfs:label "width contexts"@en .
+
+uax11:EventB-broad-inclusion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-definitions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/uax11#hasResolvedWidth. In a broad sense, wide characters include Wide, Fullwidth, and Ambiguous in an East Asian context, and narrow characters include Neutral, Narrow, Halfwidth, and Ambiguous outside an East Asian context. The inclusion is not a phase. It is not uax11:EventB-resolve, and it is not the unresolved otherwise-branch in uax11:EventB-otherwise."@en ;
+    rdfs:label "broad-sense inclusion"@en .
+
+uax11:EventB-pair a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-relation-to-the-terms-x201c-fullwidth-x201d-and-x201c-halfwidth-x201d" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:WidthCompatibilityPair ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#WidthCompatibilityPair; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/uax11#EastAsianWidthValue. Fullwidth and halfwidth, read as a pair of a compatibility form and its counterpart, are not unitary property values. The pair is not a character. The relationship is state-independent."@en ;
+    rdfs:label "compatibility pair"@en .
+
+uax11:EventB-recommendations a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-recommendations" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:Recommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#Recommendation; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#Recommendation. Section 5 states twelve guidelines. The closed set is what the guidelines say. Whether an implementation follows them is uax11:EventB-override. The relationship is state-independent."@en ;
+    rdfs:label "twelve recommendations"@en .
+
+uax11:EventB-mapping-outcome a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-recommendations" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:Recommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#Recommendation; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/uax11#mappingOutcome. Each mapping guideline names one legacy outcome: fullwidth, halfwidth, a regular narrow character, or no mapping. The outcome is part of the guideline individual. Following the guideline is uax11:EventB-override."@en ;
+    rdfs:label "mapping outcome of a guideline"@en .
+
+uax11:EventB-outcomes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-recommendations" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:LegacyMappingOutcome ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#LegacyMappingOutcome; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#LegacyMappingOutcome. The legacy outcomes named by the guidelines are a fullwidth character, a halfwidth character, a regular narrow character, and no mapping. The relationship is state-independent."@en ;
+    rdfs:label "legacy mapping outcomes"@en .
+
+uax11:EventB-tailoring a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-classifications" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:Tailoring ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#Tailoring; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#Tailoring. The annex permits a legacy-set tailoring of Ambiguous. The permission is one individual. Which set is chosen is uax11:EventB-tailor-choice. The relationship is state-independent."@en ;
+    rdfs:label "legacy-set tailoring"@en .
+
+uax11:EventB-defaults a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-unassigned-and-private-use-characters" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:DefaultAssignment ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#DefaultAssignment; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/uax11#defaultValue. Private-use characters default to Ambiguous, unassigned code points in the three named ideographic ranges default to Wide, and every other unassigned code point defaults to Neutral. The value is part of the assignment individual."@en ;
+    rdfs:label "default assignments"@en .
+
+uax11:EventB-ranges a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-unassigned-and-private-use-characters" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:UnassignedWideRange ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#UnassignedWideRange; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax11#UnassignedWideRange. The unassigned wide ranges are the CJK Compatibility Ideographs block, the Supplementary Ideographic Plane, and the Tertiary Ideographic Plane. The relationship is state-independent."@en ;
+    rdfs:label "unassigned wide ranges"@en .
+
+uax11:EventB-advance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-2-combining-marks" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax11:AdvanceWidth ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#AdvanceWidth; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/uax11#EastAsianWidthValue. The East Asian Width of a combining mark is not the advance width of its glyph. A nonspacing mark has no advance width. The per-mark assignments stay the character database. The relationship is state-independent."@en ;
+    rdfs:label "advance width is not the property"@en .
+
+# --- recorded --------------------------------------------------------------
+
+uax11:EventB-layout a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-overview" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Layout and line breaking are said to vary with the property, wide characters tend to break and stay upright, and narrow characters tend to stay in runs and rotate. Storage size matches the width except for a few characters. The overview names no single after-state."@en ;
+    rdfs:label "layout tendencies"@en .
+
+uax11:EventB-runtime-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-overview" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Undetermined; claim: unresolved. An implementation can use the property to decide at runtime whether to treat a character as narrow or wide. This sentence names both abstract widths and does not choose. The one determined branch is uax11:EventB-resolve."@en ;
+    rdfs:label "runtime choice of width"@en .
+
+uax11:EventB-equivalence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-overview" ;
+    ebcov:clauseNumber "4-definitions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. The property does not preserve canonical equivalence: a precomposed character and the characters of its decomposition need not share a width, and two members of a case pair may differ. Those characters are the Unicode Standard. This closure does not import an ontology for them."@en ;
+    rdfs:label "canonical equivalence"@en .
+
+uax11:EventB-override a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-scope" ;
+    ebcov:clauseNumber "5-recommendations" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax11:Recommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#Recommendation; class: Undetermined; claim: unresolved. The annex gives guidelines for legacy mapping and for display, and it says an implementation may override them. The mapping bullets and the display bullets therefore have no single required after-state. What each guideline says stays uax11:EventB-mapping-outcome. A machine that always applied one mapping would assert a necessity the annex does not."@en ;
+    rdfs:label "guidelines may be overridden"@en .
+
+uax11:EventB-terminal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-scope" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The property is not an off-the-shelf solution for a terminal emulator. The annex leaves the tailoring to the implementation and names no single after-state."@en ;
+    rdfs:label "terminal emulators"@en .
+
+uax11:EventB-six-to-two a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-description" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Undetermined; claim: unresolved. For any operation the six default values resolve into narrow or wide depending on context. This sentence does not assign a width to each value. The determined ambiguous branch is uax11:EventB-resolve. The inclusion that does not change state is uax11:EventB-broad-inclusion."@en ;
+    rdfs:label "six values resolve to two"@en .
+
+uax11:EventB-unicode-terms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-definitions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. Terms this annex does not define are the Unicode Standard's. That standard has no ontology in this closure. The cross-reference adds no after-state of its own."@en ;
+    rdfs:label "terms defined in the Unicode Standard"@en .
+
+uax11:EventB-decomposition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-definitions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. Fullwidth and halfwidth are defined by compatibility decompositions, Wide takes in an emoji presentation except regional indicators, and the won sign is contrasted with the yen sign. Decompositions, emoji presentation, and those characters are the Unicode Standard, the character database, or UTS #51. None of those has an ontology in this closure. The six value individuals stay uax11:EventB-width-values."@en ;
+    rdfs:label "decomposition and emoji criteria"@en .
+
+uax11:EventB-dbcs a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-relation-to-the-terms-x201c-fullwidth-x201d-and-x201c-halfwidth-x201d" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. Converting a mixed-width encoding maps fullwidth characters to the compatibility block and halfwidth characters to ordinary Unicode characters. Those characters are not a class in this closure. The pair itself stays uax11:EventB-pair."@en ;
+    rdfs:label "DBCS compatibility mapping"@en .
+
+uax11:EventB-construal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-relation-to-the-terms-x201c-fullwidth-x201d-and-x201c-halfwidth-x201d" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. In a DBCS context the paired set can be construed as halfwidth and other characters as fullwidth, and in any other context an unmarked character is neither. Can be construed does not require one outcome."@en ;
+    rdfs:label "halfwidth construal"@en .
+
+uax11:EventB-future-halfwidth a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-relation-to-the-terms-x201c-fullwidth-x201d-and-x201c-halfwidth-x201d" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A character that is fullwidth by default could later gain a halfwidth counterpart, and the annex also says there is no intention to encode that counterpart. The edition does not choose one future encoding."@en ;
+    rdfs:label "a later halfwidth counterpart"@en .
+
+uax11:EventB-otherwise a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Undetermined; claim: unresolved. When an ambiguous character is used in the legacy encoding it belongs to, the original definition resolves the width to fullwidth or to halfwidth and does not choose. That after-state is not the narrow result of uax11:EventB-resolve."@en ;
+    rdfs:label "legacy-encoding branch"@en .
+
+uax11:EventB-quotes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax11:ResolvedWidth ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#ResolvedWidth; class: Undetermined; claim: unresolved. Ambiguous quotation marks are generally wide beside a wide character and narrow otherwise. Generally does not choose one after-state."@en ;
+    rdfs:label "quotation marks"@en .
+
+uax11:EventB-modern a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-ambiguous-characters" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Modern rendering may treat more ambiguous characters as narrow, and an implementation might treat some neutral symbols as ambiguous. The annex does not track that practice and does not choose one after-state."@en ;
+    rdfs:label "modern rendering practice"@en .
+
+uax11:EventB-variation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-variation-sequences" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in https://hiltonroscoe.com/ns/gufo/uax11# or in https://hiltonroscoe.com/ns/gufo/uax11#width carries this clause number, so the procedure records the sentence against both document IRIs. A variation selector requests a wide or a narrow form, and the request is ignorable when the font has no such form, so the resolved width is not one value. The sequence lists are the character database and UTS #51, which this closure does not import."@en ;
+    rdfs:label "variation sequences"@en .
+
+uax11:EventB-tailor-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-classifications" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax11:Tailoring ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#Tailoring; class: Undetermined; claim: unresolved. An implementation that uses only one legacy set may shrink Ambiguous, and further legacy sets would enlarge it. The annex does not choose one set."@en ;
+    rdfs:label "which legacy set"@en .
+
+uax11:EventB-unicode-unassigned a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-unassigned-and-private-use-characters" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. Further handling of unassigned characters is left to the Unicode Standard. That standard has no ontology in this closure. The three default values stay uax11:EventB-defaults."@en ;
+    rdfs:label "Unicode unassigned-character recommendations"@en .
+
+uax11:EventB-glyph a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-2-combining-marks" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax11:AdvanceWidth ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax11#AdvanceWidth; class: Undetermined; claim: unresolved. The glyph width of a nonspacing mark should be the width appropriate to its base character. The sentence names no single abstract width, and a guideline of this annex may be overridden. The disjointness of advance width and the property stays uax11:EventB-advance."@en ;
+    rdfs:label "glyph width of a nonspacing mark"@en .
+
+uax11:EventB-data-file a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-3-data-file" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/uax11# or in https://hiltonroscoe.com/ns/gufo/uax11#width carries this clause number, so the procedure records the sentence against both document IRIs. The per-code-point classification is the character-database file. This closure does not import an ontology for that file."@en ;
+    rdfs:label "EastAsianWidth data file"@en .
+
+uax11:EventB-adding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-adding-characters" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in https://hiltonroscoe.com/ns/gufo/uax11# or in https://hiltonroscoe.com/ns/gufo/uax11#width carries this clause number, so the procedure records the sentence against both document IRIs. Assignments may change as characters are added, and the sets of Narrow, Fullwidth, and Halfwidth are also called fixed for practical purposes. The edition does not choose one future assignment."@en ;
+    rdfs:label "assignments as characters are added"@en .

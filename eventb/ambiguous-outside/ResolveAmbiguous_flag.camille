@@ -1,0 +1,45 @@
+machine ResolveAmbiguous_flag /* Superposition. phase and width are retained. resolvedFlag is the machine view of resolution having occurred. The gluing invariant is phase = resolved exactly when resolvedFlag is TRUE. */
+
+refines ResolveAmbiguous
+
+sees AmbiguousOutside
+
+variables
+  phase /* Retained from ResolveAmbiguous. */
+  width /* Retained from ResolveAmbiguous. */
+  value /* Retained from ResolveAmbiguous. */
+  outsideLegacy /* Retained from ResolveAmbiguous. */
+  resolvedFlag /* Resolution has occurred. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_width width∈ResolvedWidth
+  @typing_value value∈WidthValue
+  @typing_outside outsideLegacy∈BOOL
+  @typing_flag resolvedFlag∈BOOL
+  @resolved_narrow phase=resolved⇒width=resolvedNarrow
+  @glue phase=resolved⇔resolvedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_width width :∈ ResolvedWidth
+  @init_value value :∈ WidthValue
+  @init_outside outsideLegacy :∈ BOOL
+  @init_flag resolvedFlag ≔ FALSE
+  end
+
+  event resolve /* Same guards as the abstract event. Sets the flag as the phase becomes resolved. */
+  refines resolve
+  where
+  @grd_phase phase=pending
+  @grd_value value=ambiguous
+  @grd_outside outsideLegacy=TRUE
+  then
+  @act_phase phase ≔ resolved
+  @act_width width ≔ resolvedNarrow
+  @act_flag resolvedFlag ≔ TRUE
+  end
+
+end
