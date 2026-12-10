@@ -1,0 +1,233 @@
+@prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#width-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax11#width> ;
+    dc:title "gUFO-East Asian Width examples"@en ;
+    rdfs:comment "Phase 2 A-box. The closed individuals of revision 46. resolvedWide is the negative probe: a resolved width is not a default property value."@en .
+
+uax11:eastAsianWidth a uax11:CharacterProperty , gufo:AbstractIndividual ;
+    rdfs:label "East Asian Width"@en ;
+    uax11:normative true .
+
+uax11:ambiguous a uax11:EastAsianWidthValue , gufo:AbstractIndividual ;
+    rdfs:label "Ambiguous"@en ;
+    rdfs:comment "Wide in some East Asian legacy sets and narrow in other use. The character code alone does not decide the width. Private-use characters take this value by default."@en ;
+    uax11:designator "A" .
+
+uax11:fullwidth a uax11:EastAsianWidthValue , gufo:AbstractIndividual ;
+    rdfs:label "Fullwidth"@en ;
+    rdfs:comment "A compatibility character defined as fullwidth by a compatibility decomposition to an implicitly narrow unmarked character."@en ;
+    uax11:designator "F" .
+
+uax11:halfwidth a uax11:EastAsianWidthValue , gufo:AbstractIndividual ;
+    rdfs:label "Halfwidth"@en ;
+    rdfs:comment "A character defined as halfwidth by a compatibility decomposition to an implicitly wide unmarked character, and also the won sign. The won sign is not treated like the yen sign."@en ;
+    uax11:designator "H" .
+
+uax11:narrowValue a uax11:EastAsianWidthValue , gufo:AbstractIndividual ;
+    rdfs:label "Narrow"@en ;
+    rdfs:comment "Always narrow, and paired with an explicit fullwidth or wide counterpart. ASCII is in this category. This value is not the abstract width narrow."@en ;
+    uax11:designator "Na" .
+
+uax11:wideValue a uax11:EastAsianWidthValue , gufo:AbstractIndividual ;
+    rdfs:label "Wide"@en ;
+    rdfs:comment "Always wide in East Asian typography, and not a fullwidth compatibility form. Characters with an emoji presentation are included, except regional indicators. Those emoji properties are not classes here."@en ;
+    uax11:designator "W" .
+
+uax11:neutral a uax11:EastAsianWidthValue , gufo:AbstractIndividual ;
+    rdfs:label "Neutral"@en ;
+    rdfs:comment "Does not occur in legacy East Asian sets. Treated as narrow under the recommendations. It is not the abstract width narrow."@en ;
+    uax11:designator "N" .
+
+uax11:resolvedNarrow a uax11:ResolvedWidth , gufo:AbstractIndividual ;
+    rdfs:label "narrow"@en ;
+    rdfs:comment "Negative probe. The abstract width narrow is not a default property value."@en ;
+    owl:differentFrom uax11:resolvedWide .
+
+uax11:resolvedWide a uax11:ResolvedWidth , gufo:AbstractIndividual ;
+    rdfs:label "wide"@en ;
+    rdfs:comment "Negative probe. The abstract width wide is not the default value Wide."@en ;
+    owl:differentFrom uax11:resolvedNarrow .
+
+uax11:eastAsianContext a uax11:WidthContext , gufo:AbstractIndividual ;
+    rdfs:label "East Asian context"@en .
+
+uax11:nonEastAsianContext a uax11:WidthContext , gufo:AbstractIndividual ;
+    rdfs:label "non-East Asian context"@en .
+
+uax11:resolveWideEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:wideValue ;
+    uax11:inContext uax11:eastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedWide .
+
+uax11:resolveWideNonEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:wideValue ;
+    uax11:inContext uax11:nonEastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedWide .
+
+uax11:resolveFullwidthEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:fullwidth ;
+    uax11:inContext uax11:eastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedWide .
+
+uax11:resolveFullwidthNonEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:fullwidth ;
+    uax11:inContext uax11:nonEastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedWide .
+
+uax11:resolveHalfwidthEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:halfwidth ;
+    uax11:inContext uax11:eastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedNarrow .
+
+uax11:resolveHalfwidthNonEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:halfwidth ;
+    uax11:inContext uax11:nonEastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedNarrow .
+
+uax11:resolveNarrowEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:narrowValue ;
+    uax11:inContext uax11:eastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedNarrow .
+
+uax11:resolveNarrowNonEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:narrowValue ;
+    uax11:inContext uax11:nonEastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedNarrow .
+
+uax11:resolveNeutralEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:neutral ;
+    uax11:inContext uax11:eastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedNarrow .
+
+uax11:resolveNeutralNonEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:neutral ;
+    uax11:inContext uax11:nonEastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedNarrow .
+
+uax11:resolveAmbiguousEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:ambiguous ;
+    uax11:inContext uax11:eastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedWide .
+
+uax11:resolveAmbiguousNonEast a uax11:WidthResolution , gufo:AbstractIndividual ;
+    uax11:hasDefaultValue uax11:ambiguous ;
+    uax11:inContext uax11:nonEastAsianContext ;
+    uax11:hasResolvedWidth uax11:resolvedNarrow .
+
+uax11:illustrativeCompatibilityPair a uax11:WidthCompatibilityPair , gufo:AbstractIndividual ;
+    rdfs:label "illustrative compatibility pair"@en ;
+    rdfs:comment "One pair of a compatibility form and its counterpart. The annex does not fix a single pair, and this ontology does not name the characters."@en .
+
+uax11:legacyFullwidth a uax11:LegacyMappingOutcome , gufo:AbstractIndividual ;
+    rdfs:label "fullwidth legacy character"@en .
+
+uax11:legacyHalfwidth a uax11:LegacyMappingOutcome , gufo:AbstractIndividual ;
+    rdfs:label "halfwidth legacy character"@en .
+
+uax11:legacyRegular a uax11:LegacyMappingOutcome , gufo:AbstractIndividual ;
+    rdfs:label "regular narrow character"@en .
+
+uax11:doesNotMap a uax11:LegacyMappingOutcome , gufo:AbstractIndividual ;
+    rdfs:label "does not map"@en .
+
+uax11:recEastWideToFullwidth a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "East Asian mapping of Wide"@en ;
+    uax11:concernsValue uax11:wideValue ;
+    uax11:mappingOutcome uax11:legacyFullwidth .
+
+uax11:recEastNarrowNeutralToHalfwidth a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "East Asian mapping of Narrow and Neutral"@en ;
+    uax11:concernsValue uax11:narrowValue , uax11:neutral ;
+    uax11:mappingOutcome uax11:legacyHalfwidth .
+
+uax11:recEastHalfwidthToHalfwidth a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "East Asian mapping of Halfwidth"@en ;
+    uax11:concernsValue uax11:halfwidth ;
+    uax11:mappingOutcome uax11:legacyHalfwidth .
+
+uax11:recEastAmbiguousToFullwidth a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "East Asian mapping of Ambiguous"@en ;
+    uax11:concernsValue uax11:ambiguous ;
+    uax11:mappingOutcome uax11:legacyFullwidth .
+
+uax11:recNonEastWideUnmapped a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "non-East Asian mapping of Wide"@en ;
+    uax11:concernsValue uax11:wideValue ;
+    uax11:mappingOutcome uax11:doesNotMap .
+
+uax11:recNonEastNarrowNeutralToRegular a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "non-East Asian mapping of Narrow and Neutral"@en ;
+    uax11:concernsValue uax11:narrowValue , uax11:neutral ;
+    uax11:mappingOutcome uax11:legacyRegular .
+
+uax11:recNonEastHalfwidthUnmapped a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "non-East Asian mapping of Halfwidth"@en ;
+    uax11:concernsValue uax11:halfwidth ;
+    uax11:mappingOutcome uax11:doesNotMap .
+
+uax11:recNonEastAmbiguousToRegular a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "non-East Asian mapping of Ambiguous"@en ;
+    uax11:concernsValue uax11:ambiguous ;
+    uax11:mappingOutcome uax11:legacyRegular .
+
+uax11:recDisplayWide a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "display of Wide"@en ;
+    rdfs:comment "Wide characters are laid out like ideographs and take one em in a fixed-pitch font. The annex excepts certain punctuation from the upright vertical behavior and does not name that punctuation."@en ;
+    uax11:concernsValue uax11:wideValue .
+
+uax11:recDisplayHalfwidth a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "display of Halfwidth"@en ;
+    rdfs:comment "Halfwidth characters take half an em in a fixed-pitch font and rotate in vertical text the way narrow characters do."@en ;
+    uax11:concernsValue uax11:halfwidth .
+
+uax11:recDisplayNarrow a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "display of Narrow"@en ;
+    rdfs:comment "Narrow characters behave like Western characters and rotate in vertical text. In a fixed-pitch East Asian font they take half an em."@en ;
+    uax11:concernsValue uax11:narrowValue .
+
+uax11:recDisplayAmbiguous a uax11:Recommendation , gufo:AbstractIndividual ;
+    rdfs:label "display of Ambiguous"@en ;
+    rdfs:comment "Ambiguous characters follow the context. When the context cannot be established, the recommendation is to treat them as narrow. An implementation may override that recommendation."@en ;
+    uax11:concernsValue uax11:ambiguous .
+
+uax11:legacySetTailoring a uax11:Tailoring , gufo:AbstractIndividual ;
+    rdfs:label "legacy-set tailoring"@en ;
+    rdfs:comment "An implementation that interchanges with only one legacy set may shrink Ambiguous to that set. Further widely adopted legacy sets would enlarge it. No one set is selected."@en .
+
+uax11:privateUseDefault a uax11:DefaultAssignment , gufo:AbstractIndividual ;
+    rdfs:label "private-use default"@en ;
+    rdfs:comment "Private-use characters are Ambiguous by default, because their meaning depends on context."@en ;
+    uax11:defaultValue uax11:ambiguous .
+
+uax11:unassignedIdeographDefault a uax11:DefaultAssignment , gufo:AbstractIndividual ;
+    rdfs:label "unassigned ideograph default"@en ;
+    rdfs:comment "Unassigned code points in the three ideographic ranges are Wide."@en ;
+    uax11:defaultValue uax11:wideValue ;
+    uax11:coversRange uax11:rangeCjkCompatibilityIdeographs ,
+        uax11:rangeSupplementaryIdeographicPlane ,
+        uax11:rangeTertiaryIdeographicPlane .
+
+uax11:unassignedOtherDefault a uax11:DefaultAssignment , gufo:AbstractIndividual ;
+    rdfs:label "other unassigned default"@en ;
+    rdfs:comment "Every other unassigned code point is Neutral."@en ;
+    uax11:defaultValue uax11:neutral .
+
+uax11:rangeCjkCompatibilityIdeographs a uax11:UnassignedWideRange , gufo:AbstractIndividual ;
+    rdfs:label "CJK Compatibility Ideographs block"@en ;
+    uax11:rangeStart "F900" ;
+    uax11:rangeEnd "FAFF" .
+
+uax11:rangeSupplementaryIdeographicPlane a uax11:UnassignedWideRange , gufo:AbstractIndividual ;
+    rdfs:label "Supplementary Ideographic Plane"@en ;
+    uax11:rangeStart "20000" ;
+    uax11:rangeEnd "2FFFD" .
+
+uax11:rangeTertiaryIdeographicPlane a uax11:UnassignedWideRange , gufo:AbstractIndividual ;
+    rdfs:label "Tertiary Ideographic Plane"@en ;
+    uax11:rangeStart "30000" ;
+    uax11:rangeEnd "3FFFD" .

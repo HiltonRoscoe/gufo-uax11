@@ -1,0 +1,69 @@
+@prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-East Asian Width spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        Reference rows, before any axiom of a construct. The same rows are in
+        docs/clause-map.md.
+
+        gUFO. Import. http://purl.org/nemo/gufo#
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup#
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that namespace. markup is the queue edge.
+
+        This annex. Unicode Standard Annex #11, East Asian Width, revision 46,
+        dated 2026-07-31, Unicode 18.0.0. The pin is references/tr11-46.html.
+        The undated latest URL is not the pin. The previous revision, tr11-44,
+        is not the pin. No corrigendum of revision 46 is pinned.
+        The annex defines a property, not a formal language, and it says its
+        guidelines may be overridden. uax11:annex11 is markup:NormativePublication.
+        It is not a markup:HostSpecification and not a markup:FormalLanguage.
+
+        The Unicode Standard, Version 18.0.0, the version of which this annex
+        is a part. Terms this annex does not define are that standard's.
+        T4. uax11:unicodeStandard1800 is markup:ReferencedPublication.
+        Not an import of https://hiltonroscoe.com/ns/gufo/unicode#.
+
+        Unicode Character Database for Unicode 18.0.0, including
+        EastAsianWidth.txt and StandardizedVariants.txt. T4.
+        uax11:unicodeCharacterDatabase is markup:ReferencedPublication.
+        The per-code-point table is not copied. Not an import.
+
+        UTS #51, named by revision 46 without a date, for emoji presentation
+        and emoji variation sequences. T4. uax11:uts51 is
+        markup:ReferencedPublication. Not an import. No emoji class is declared
+        in this namespace.
+
+        UAX #41, the common references annex named by revision 46, undated.
+        T2. gufo-uax41 models revision 38, 2026-10-01, Unicode 18.0.0.
+        Citation record in ontology/references.ttl. The spine does not import
+        https://hiltonroscoe.com/ns/gufo/uax41#. A width value is not a
+        bibliographic key. ontology/references.ttl is not part of the reasoned
+        graph, so this spine does not import https://hiltonroscoe.com/ns/gufo/citation#.
+
+        ISO/IEC 8859-1 and KS X 1003 are named in a note that explains the won
+        sign. They are not incorporated. Not an import.
+
+        T1 matches nothing. Grove, XDM, functions, and serialization are not
+        this annex. No markup:alignsWith.
+
+        Follow gufo-harness/docs/gufo-use-rules.md. Do not paste specification text.
+        uax11:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+uax11:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

@@ -1,0 +1,119 @@
+@prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#clauses> a owl:Ontology ;
+    dc:title "gUFO-East Asian Width clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for the pinned UAX #11 revision 46. Numbers and headings only. The title, summary, status, contents, references, acknowledgments, and modifications are front matter and are not leaves. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax11:Clause-east-asian-width a cov:Clause ;
+    cov:clauseNumber "east-asian-width" ;
+    cov:clauseTitle "East Asian Width" ;
+    cov:isLeaf false ;
+    cov:isNormative true .
+
+uax11:Clause-1-overview a cov:Clause ;
+    cov:clauseNumber "1-overview" ;
+    cov:clauseTitle "1 Overview" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-east-asian-width .
+
+uax11:Clause-2-scope a cov:Clause ;
+    cov:clauseNumber "2-scope" ;
+    cov:clauseTitle "2 Scope" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-east-asian-width .
+
+uax11:Clause-3-description a cov:Clause ;
+    cov:clauseNumber "3-description" ;
+    cov:clauseTitle "3 Description" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-east-asian-width .
+
+uax11:Clause-4-definitions a cov:Clause ;
+    cov:clauseNumber "4-definitions" ;
+    cov:clauseTitle "4 Definitions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-east-asian-width .
+
+uax11:Clause-4-1-relation a cov:Clause ;
+    cov:clauseNumber "4-1-relation-to-the-terms-x201c-fullwidth-x201d-and-x201c-halfwidth-x201d" ;
+    cov:clauseTitle "4.1 Relation to the Terms Fullwidth and Halfwidth" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-4-definitions .
+
+uax11:Clause-4-2-ambiguous-characters a cov:Clause ;
+    cov:clauseNumber "4-2-ambiguous-characters" ;
+    cov:clauseTitle "4.2 Ambiguous Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-4-definitions .
+
+uax11:Clause-4-3-variation-sequences a cov:Clause ;
+    cov:clauseNumber "4-3-variation-sequences" ;
+    cov:clauseTitle "4.3 Variation Sequences" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-4-definitions .
+
+uax11:Clause-5-recommendations a cov:Clause ;
+    cov:clauseNumber "5-recommendations" ;
+    cov:clauseTitle "5 Recommendations" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-east-asian-width .
+
+uax11:Clause-6-classifications a cov:Clause ;
+    cov:clauseNumber "6-classifications" ;
+    cov:clauseTitle "6 Classifications" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-east-asian-width .
+
+uax11:Clause-6-1-unassigned-and-private-use-characters a cov:Clause ;
+    cov:clauseNumber "6-1-unassigned-and-private-use-characters" ;
+    cov:clauseTitle "6.1 Unassigned and Private-Use Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-6-classifications .
+
+uax11:Clause-6-2-combining-marks a cov:Clause ;
+    cov:clauseNumber "6-2-combining-marks" ;
+    cov:clauseTitle "6.2 Combining Marks" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-6-classifications .
+
+uax11:Clause-6-3-data-file a cov:Clause ;
+    cov:clauseNumber "6-3-data-file" ;
+    cov:clauseTitle "6.3 Data File" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-6-classifications .
+
+uax11:Clause-6-4-adding-characters a cov:Clause ;
+    cov:clauseNumber "6-4-adding-characters" ;
+    cov:clauseTitle "6.4 Adding Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uax11:Clause-6-classifications .

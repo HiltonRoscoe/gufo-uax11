@@ -1,0 +1,154 @@
+@prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#width-cq> a owl:Ontology ;
+    dc:title "gUFO-East Asian Width competency questions"@en ;
+    rdfs:comment "Questions for the property module. A negative is an inconsistency probe or an asserted owl:disjointWith."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-annex> a cq:Question ;
+    cq:id "annex-is-normative-publication" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        ASK { uax11:annex11 a markup:NormativePublication }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-unicode> a cq:Question ;
+    cq:id "unicode-18-is-referenced" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        ASK { uax11:unicodeStandard1800 a markup:ReferencedPublication }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-six> a cq:Question ;
+    cq:id "six-width-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 6 ;
+    cq:sparql """
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        SELECT ?value WHERE { ?value a uax11:EastAsianWidthValue }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-two> a cq:Question ;
+    cq:id "two-resolved-widths" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        SELECT ?width WHERE { ?width a uax11:ResolvedWidth }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-ambiguous-east> a cq:Question ;
+    cq:id "ambiguous-east-asian-is-wide" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        ASK {
+            uax11:resolveAmbiguousEast uax11:hasDefaultValue uax11:ambiguous ;
+                uax11:inContext uax11:eastAsianContext ;
+                uax11:hasResolvedWidth uax11:resolvedWide .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-ambiguous-non> a cq:Question ;
+    cq:id "ambiguous-outside-east-asia-is-narrow" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        ASK {
+            uax11:resolveAmbiguousNonEast uax11:hasDefaultValue uax11:ambiguous ;
+                uax11:inContext uax11:nonEastAsianContext ;
+                uax11:hasResolvedWidth uax11:resolvedNarrow .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-recs> a cq:Question ;
+    cq:id "twelve-recommendations" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 12 ;
+    cq:sparql """
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        SELECT ?recommendation WHERE { ?recommendation a uax11:Recommendation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-private> a cq:Question ;
+    cq:id "private-use-defaults-to-ambiguous" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        ASK { uax11:privateUseDefault uax11:defaultValue uax11:ambiguous }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-ranges> a cq:Question ;
+    cq:id "three-unassigned-wide-ranges" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax11: <https://hiltonroscoe.com/ns/gufo/uax11#>
+        SELECT ?range WHERE { ?range a uax11:UnassignedWideRange }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-disjoint-resolved> a cq:Question ;
+    cq:id "value-disjoint-resolved-width" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax11:EastAsianWidthValue ;
+    cq:right uax11:ResolvedWidth .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-disjoint-advance> a cq:Question ;
+    cq:id "value-disjoint-advance-width" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax11:EastAsianWidthValue ;
+    cq:right uax11:AdvanceWidth .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-disjoint-publication> a cq:Question ;
+    cq:id "value-disjoint-publication" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax11:EastAsianWidthValue ;
+    cq:right markup:NormativePublication .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-seventh> a cq:Question ;
+    cq:id "seventh-width-value" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        uax11:notInRevision46 a uax11:EastAsianWidthValue ;
+            owl:differentFrom uax11:ambiguous, uax11:fullwidth, uax11:halfwidth,
+                uax11:narrowValue, uax11:wideValue, uax11:neutral .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax11#cq-halfwidth-not-wide> a cq:Question ;
+    cq:id "halfwidth-is-not-wide" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix uax11: <https://hiltonroscoe.com/ns/gufo/uax11#> .
+        uax11:hasResolvedWidth a owl:ObjectProperty .
+        uax11:resolveHalfwidthNonEast uax11:hasResolvedWidth uax11:resolvedWide .
+        """ .

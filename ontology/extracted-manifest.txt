@@ -1,0 +1,26 @@
+FILE references/tr11-46.html
+SECTIONS
+unicode-standard-annex-11		 Unicode® Standard Annex #11
+east-asian-width		East Asian Width
+summary	east-asian-width	Summary
+status	east-asian-width	Status
+contents	east-asian-width	Contents
+1-overview	east-asian-width	1  Overview 
+2-scope	east-asian-width	2  Scope 
+3-description	east-asian-width	3  Description 
+4-definitions	east-asian-width	4  Definitions 
+4-1-relation-to-the-terms-x201c-fullwidth-x201d-and-x201c-halfwidth-x201d	4-definitions	4.1  Relation to the Terms &#x201C;Fullwidth&#x201D; and &#x201C;Halfwidth&#x201D; 
+4-2-ambiguous-characters	4-definitions	4.2  Ambiguous Characters 
+4-3-variation-sequences	4-definitions	4.3  Variation Sequences 
+5-recommendations	east-asian-width	5  Recommendations 
+6-classifications	east-asian-width	6  Classifications 
+6-1-unassigned-and-private-use-characters	6-classifications	6.1  Unassigned and Private-Use Characters 
+6-2-combining-marks	6-classifications	6.2  Combining Marks 
+6-3-data-file	6-classifications	6.3  Data File 
+6-4-adding-characters	6-classifications	6.4  Adding Characters 
+references	east-asian-width	 References 
+acknowledgments	east-asian-width	 Acknowledgments 
+modifications	east-asian-width	 Modifications 
+revision-46	modifications	Revision 46
+PRODUCTIONS
+PROVISIONS
